@@ -189,9 +189,44 @@ button{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:clamp(16
 @media(min-width:601px) and (max-width:900px){.wrap{padding:34px 20px}.letter{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#bouquet svg{animation:none!important}}
 
+#reveal:not(.hidden){display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin-left:auto;margin-right:auto;text-align:center}
+#reveal:not(.hidden) .pixel-label{text-align:center;max-width:100%;overflow-wrap:anywhere}
+#reveal:not(.hidden) button{display:block;width:min(100%,320px);max-width:100%;margin:0 auto;white-space:normal;text-align:center}
+body.sunflower-mode #reveal:not(.hidden){display:flex;align-items:center;justify-content:center;animation:none;transform:translateX(-50%)}
+#midnightGate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 15%,#38265e 0%,#171735 48%,#080b1d 100%);color:#fff8ed;text-align:center}
+.gate-card{width:min(520px,100%);padding:clamp(24px,6vw,44px) clamp(18px,5vw,36px);border:1px solid #ffe39b66;border-radius:12px;background:rgba(13,12,35,.58);box-shadow:0 20px 80px #0008;backdrop-filter:blur(10px)}
+.gate-kicker,.gate-title,.gate-units,.gate-note{font-family:'Pixelify Sans',sans-serif;font-weight:700}
+.gate-kicker{font-size:clamp(14px,3vw,18px);letter-spacing:.12em;color:#ffe39b}
+.gate-title{font-size:clamp(28px,7vw,46px);line-height:1.2;margin:22px 0;color:#fff8ed}
+.gate-title span{color:#ff9fc8}
+.gate-card p{font-family:'Pixelify Sans',sans-serif;font-size:clamp(17px,4vw,21px);line-height:1.5;color:#d9d2eb;margin:0 auto 24px;max-width:34ch}
+#gateCountdown{font-family:'Pixelify Sans',sans-serif;font-size:clamp(30px,8vw,48px);font-weight:700;letter-spacing:.06em;color:#ffe39b;text-shadow:0 0 18px #ffcb6a66;font-variant-numeric:tabular-nums}
+.gate-units{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px auto 24px;color:#cfc3e4;font-size:clamp(10px,2.5vw,14px)}
+.gate-note{font-size:clamp(12px,3vw,16px);line-height:1.5;color:#ffb6d1}
+@media(max-width:600px){
+ .wrap{padding-left:14px;padding-right:14px}
+ #reveal:not(.hidden){padding-left:0;padding-right:0}
+ #reveal:not(.hidden) button{width:min(calc(100vw - 44px),340px);min-height:54px;padding:14px 16px;font-size:clamp(17px,4.6vw,20px)}
+ body.sunflower-mode #reveal{left:50%;width:calc(100vw - 28px);max-width:420px;box-sizing:border-box}
+ body.sunflower-mode #reveal:not(.hidden){transform:translateX(-50%);animation:none}
+ body.sunflower-mode #reveal:not(.hidden) button{width:100%;max-width:340px}
+ .card h2{font-size:clamp(18px,5vw,21px)}
+ .letter{font-size:clamp(18px,4.8vw,20px);line-height:1.68;letter-spacing:0;overflow-wrap:break-word;word-break:normal}
+ .letter p{margin-bottom:16px}
+}
 </style>
 </head>
 <body>
+<div id="midnightGate" role="status" aria-live="polite">
+  <div class="gate-card">
+    <div class="gate-kicker">A LITTLE PATIENCE, BABY</div>
+    <div class="gate-title">OUR NEW YEAR<br><span>STARTS AT MIDNIGHT</span></div>
+    <p>This little surprise will unlock when the clock strikes 12:00 AM.</p>
+    <div id="gateCountdown" aria-live="off">00 : 00 : 00 : 00</div>
+    <div class="gate-units"><span>DAYS</span><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div>
+    <div class="gate-note">SAVE THIS PAGE AND COME BACK AT MIDNIGHT ♡</div>
+  </div>
+</div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="blastOverlay" aria-hidden="true"></div>
 <div class="wrap">
@@ -228,7 +263,7 @@ button{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:clamp(16
       <p>I know LDR isn't always easy. Sometimes I wish the distance wasn't there and that I could just go to you whenever I miss you. But please know that I'm not going to stop choosing you. I want you to be my partner through all of it, not just for the easy days, but for the hard ones too. I want us to keep growing together, support each other, and work toward the dreams we've talked about. I want to celebrate our little wins, get through our setbacks, and one day look back knowing we made it together.</p>
       <p>I'm not promising that every day will be perfect. I just promise that I'll keep showing up, keep loving you, and keep doing my part to make this relationship something we can both be happy in. I want more calls, more laughs, more dates, more memories, and most of all, more time with you.</p>
       <p>Thank you for making this year so special, Jershey. Thank you for saying yes, for letting me love you, and for being my favorite person. If June 5 was the day I took a chance on us, December 26 was the day that chance became something I get to call ours. I'd choose you again, Baby, in every year that comes.</p>
-      <p>Happy New Year, my Baby. Here's to us, to the dreams we're going to chase, and to the life we're going to build together. I love you so much.</p>
+      <p>Happy New Year, my love. Here's to us, to the dreams we're going to chase, and to the life we're going to build together. I love you so much.</p>
     </div>
     <div class="signature">Your loving boyfriend,<br>Lyan <span class="heart">♥</span></div>
   </div>
@@ -336,6 +371,20 @@ function showSunflowerBouquet(){
 document.getElementById('openLetterBtn').addEventListener('click',()=>{const card=document.getElementById('letterCard');card.classList.remove('hidden');card.classList.remove('opening');void card.offsetWidth;card.classList.add('opening');document.getElementById('reveal').classList.add('hidden');card.scrollIntoView({behavior:'smooth',block:'start'});for(let i=0;i<5;i++)setTimeout(()=>launch(W*.2+Math.random()*W*.6,H*.12+Math.random()*H*.3),i*180)});
 document.getElementById('closeLetterBtn').addEventListener('click',()=>{document.getElementById('letterCard').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');if(!finaleStarted)startTapChallenge();if(document.body.classList.contains('sunflower-mode')){window.scrollTo({top:0,behavior:'smooth'});}else{document.getElementById('reveal').scrollIntoView({behavior:'smooth',block:'center'});}});
 setInterval(()=>{if(Math.random()>.25)launch(W*.12+Math.random()*W*.76,H*.12+Math.random()*H*.4)},1500);
+const midnightGate=document.getElementById('midnightGate');
+const gateCountdown=document.getElementById('gateCountdown');
+const unlockAt=Date.UTC(2026,11,31,16,0,0);
+function updateMidnightGate(){
+ const remaining=unlockAt-Date.now();
+ if(remaining<=0){midnightGate.classList.add('hidden');document.body.classList.remove('gate-locked');return;}
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor(remaining%86400000/3600000);
+ const minutes=Math.floor(remaining%3600000/60000);
+ const seconds=Math.floor(remaining%60000/1000);
+ gateCountdown.textContent=[days,hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(' : ');
+}
+updateMidnightGate();
+setInterval(updateMidnightGate,250);
 </script>
 </body>
 </html>
