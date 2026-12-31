@@ -330,6 +330,10 @@
           opacity: 0;
         }
       }
+      /* Remove the decorative inner dashed outline from the letter only. */
+      #letterCard::before {
+        display: none;
+      }
       #letterCard {
         transform-origin: top center;
       }
@@ -1612,7 +1616,9 @@
         text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
       }
       h1 span {
+        font-family: "Pixelify Sans", sans-serif;
         font-style: normal;
+        font-weight: 700;
         letter-spacing: 0.005em;
       }
       .number-highlight {
@@ -1748,7 +1754,7 @@
     <div class="wrap">
       <main>
         <div class="eyebrow">A little midnight surprise</div>
-        <h1>Our first <span>New Year, Baby.</span></h1>
+        <h1>Our First <span>New Year, Baby.</span></h1>
         <p class="sub">
           Even with miles between us, I still get to welcome another year with
           you in my heart. This little pixel sky is just for you, Jershey.
@@ -1882,7 +1888,7 @@
               choose you again, Baby, in every year that comes.
             </p>
             <p>
-              Happy New Year, my love. Here's to us, to the dreams we're going
+              Happy New Year, my Baby. Here's to us, to the dreams we're going
               to chase, and to the life we're going to build together. I love
               you so much.
             </p>
