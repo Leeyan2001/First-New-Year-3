@@ -390,7 +390,7 @@ const newYearMusic=document.getElementById('newYearMusic');
 const audioPlayer=document.getElementById('audioPlayer');
 const audioToggle=document.getElementById('audioToggle');
 const audioLabel=document.getElementById('audioLabel');
-const unlockAt=Date.UTC(2026,11,31,16,0,0);
+const unlockAt=new Date(2027,0,1,0,0,0,0).getTime();
 let musicUnlocked=false;
 function updateMusicButton(){
  const playing=!newYearMusic.paused&&!newYearMusic.ended;
@@ -433,6 +433,8 @@ function updateMidnightGate(){
 }
 updateMidnightGate();
 setInterval(updateMidnightGate,250);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateMidnightGate();});
+window.addEventListener("focus",updateMidnightGate);
 </script>
 </body>
 </html>
